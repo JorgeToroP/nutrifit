@@ -1,0 +1,12 @@
+# Entorno virtual (se recrea con requirements.txt)
+venv/
+
+# Archivos que Python genera solo
+__pycache__/
+*.pyc
+
+# Secretos: contraseñas y claves
+.env
+
+# Base de datos local de pruebas
+db.sqlite3
