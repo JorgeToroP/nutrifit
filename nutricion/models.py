@@ -35,7 +35,7 @@ class Perfil(models.Model):
     def __str__(self):
         return f'Perfil de {self.usuario}'
 
-    # --- Aquí se unen Django y tus calculadoras ---
+    # --- se unen Django y calculadoras ---
     def tmb(self):
         return calcular_tmb(self.peso, self.altura, self.edad, self.sexo)
 
