@@ -1,0 +1,40 @@
+{% extends 'nutricion/base.html' %}
+
+{% block titulo %}Hoy{% endblock %}
+
+{% block contenido %}
+<h1>Hoy, {{ fecha|date:"l j \d\e F" }}</h1>
+
+{% if not perfil %}
+    <p>Todavía no tienes perfil. Créalo en el
+       <a href="/admin/nutricion/perfil/add/">admin</a> para calcular tu objetivo.</p>
+{% else %}
+    <section {% if exceso > 0 %}class="pasado"{% endif %}>
+        <p><strong>{{ total }}</strong> de {{ plan.kcal }} kcal
+           · Objetivo: {{ perfil.get_objetivo_display }}</p>
+        <div class="barra"><div style="width: {{ porcentaje }}%"></div></div>
+        {% if restante >= 0 %}
+            <p>Te quedan <strong>{{ restante }}</strong> kcal.</p>
+        {% else %}
+            <p>Te has pasado <strong>{{ exceso }}</strong> kcal.</p>
+        {% endif %}
+    </section>
+
+    <h2>Tus macros objetivo</h2>
+    <table>
+        <tr><th>Proteína</th><th>Grasa</th><th>Carbohidratos</th></tr>
+        <tr><td>{{ plan.proteina }} g</td><td>{{ plan.grasa }} g</td><td>{{ plan.carbohidratos }} g</td></tr>
+    </table>
+{% endif %}
+
+{% for momento, datos in comidas.items %}
+    <h2>{{ momento }} · {{ datos.kcal }} kcal</h2>
+    <ul>
+        {% for r in datos.registros %}
+            <li>{{ r.gramos }} g de {{ r.alimento }} — {{ r.kcal }} kcal</li>
+        {% empty %}
+            <li class="vacio">Nada registrado</li>
+        {% endfor %}
+    </ul>
+{% endfor %}
+{% endblock %}
