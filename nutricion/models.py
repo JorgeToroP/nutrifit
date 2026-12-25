@@ -21,6 +21,9 @@ class Perfil(models.Model):
         ('mantenimiento', 'Mantenimiento'),
         ('volumen', 'Volumen'),
     ]
+    class Meta:
+        verbose_name = 'perfil'
+        verbose_name_plural = 'perfiles'
 
     usuario = models.OneToOneField(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='perfil'
@@ -78,6 +81,8 @@ class Registro(models.Model):
 
     class Meta:
         ordering = ['-fecha', 'momento']
+            
+
 
     def __str__(self):
         return f'{self.fecha} · {self.momento} · {self.gramos} g de {self.alimento}'
